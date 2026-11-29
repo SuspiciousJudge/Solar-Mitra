@@ -1,5 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy, House, MessageSquareText, Radar } from 'lucide-react';
+
+const NeighbourhoodMap = lazy(() =>
+  import('@/components/consumer/NeighbourhoodMap').then((m) => ({ default: m.NeighbourhoodMap })),
+);
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { JourneyTimeline } from '@/components/consumer/JourneyTimeline';
@@ -87,6 +92,10 @@ export function ApplicationSuccessPage() {
         <p className="flex items-center justify-center gap-2 text-sm text-slate-500">
           <MessageSquareText className="h-4 w-4" aria-hidden="true" /> {t('smsNote')}
         </p>
+
+        <Suspense fallback={null}>
+          <NeighbourhoodMap />
+        </Suspense>
       </div>
       <StickyActions>
         <Button size="xl" onClick={() => navigate('/consumer/track')} disabled={application.offline}>

@@ -141,7 +141,7 @@ export function AdminLayout() {
             <Menu className="h-5 w-5" />
           </button>
           <p className="text-sm font-semibold text-slate-500">
-            SANKALP · <span className="text-slate-800">Satin Finserv Green Finance</span>
+            SolarMitra · <span className="text-slate-800">Operator Console</span>
           </p>
           <div className="ml-auto flex items-center gap-3">
             <DemoModeBadge />

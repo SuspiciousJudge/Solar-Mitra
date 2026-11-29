@@ -10,6 +10,9 @@ import * as transactions from '../controllers/transactionController';
 import * as users from '../controllers/userController';
 import * as vendors from '../controllers/vendorController';
 import * as provider from '../controllers/providerController';
+import { getDashboard } from '../controllers/dashboardController';
+import * as groups from '../controllers/groupController';
+import { postChat } from '../controllers/aiController';
 import { optionalAuth, requireAuth, requireOperator, requireProvider, requireRole } from '../middleware/auth';
 import { loginLimiter } from '../middleware/rateLimit';
 import { validate } from '../middleware/validate';
@@ -95,6 +98,17 @@ router.get('/analytics/monthly', ...requireOperator, validate(filterQuerySchema,
 router.get('/analytics/regional', ...requireOperator, validate(filterQuerySchema, 'query'), asyncHandler(analytics.getRegional));
 router.get('/analytics/funnel', ...requireOperator, validate(filterQuerySchema, 'query'), asyncHandler(analytics.getFunnel));
 router.get('/analytics/money-flow', ...requireOperator, validate(filterQuerySchema, 'query'), asyncHandler(analytics.getTransactionSummary));
+
+// Post-install dashboard
+router.get('/dashboard/:applicationId', requireAuth, asyncHandler(getDashboard));
+
+// AI Solar Advisor
+router.post('/ai/chat', asyncHandler(postChat));
+
+// Group buying pools
+router.post('/groups', asyncHandler(groups.createGroup));
+router.get('/groups/:code', asyncHandler(groups.getGroup));
+router.post('/groups/:code/join', asyncHandler(groups.joinGroup));
 
 // Demo controls
 router.post('/demo/reset', requireAuth, requireRole('admin'), asyncHandler(resetDemo));

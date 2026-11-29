@@ -79,7 +79,7 @@ export function AdminLoginPage() {
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-forest-300">SANKALP by Satin Finserv — The Climate Edition</p>
+        <p className="relative text-xs text-forest-300">SolarMitra · Climate Edition</p>
       </section>
 
       <section className="flex flex-col justify-center px-6 py-12 sm:px-12">
@@ -91,7 +91,7 @@ export function AdminLoginPage() {
             <h2 className="text-2xl font-extrabold text-slate-900">Operator sign in</h2>
             <DemoModeBadge />
           </div>
-          <p className="mt-1 text-sm text-slate-500">Access the Satin Finserv green-finance console.</p>
+          <p className="mt-1 text-sm text-slate-500">Access the SolarMitra operator console.</p>
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-8 space-y-4">
             <Field id="admin-email" label="Email" error={errors.email?.message}>

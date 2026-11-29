@@ -20,6 +20,9 @@ const FinancingPage = lazyNamed(() => import('@/pages/consumer/FinancingPage'), 
 const VendorsPage = lazyNamed(() => import('@/pages/consumer/VendorsPage'), 'VendorsPage');
 const ApplicationSuccessPage = lazyNamed(() => import('@/pages/consumer/ApplicationSuccessPage'), 'ApplicationSuccessPage');
 const TrackApplicationPage = lazyNamed(() => import('@/pages/consumer/TrackApplicationPage'), 'TrackApplicationPage');
+const ConsumerDashboardPage = lazyNamed(() => import('@/pages/consumer/ConsumerDashboardPage'), 'ConsumerDashboardPage');
+const CarbonWalletPage = lazyNamed(() => import('@/pages/consumer/CarbonWalletPage'), 'CarbonWalletPage');
+const GroupBuyingPage = lazyNamed(() => import('@/pages/consumer/GroupBuyingPage'), 'GroupBuyingPage');
 const LoginPage = lazyNamed(() => import('@/pages/auth/LoginPage'), 'LoginPage');
 
 const AdminLayout = lazyNamed(() => import('@/layouts/AdminLayout'), 'AdminLayout');
@@ -71,6 +74,9 @@ export default function App() {
             <Route path="vendors" element={<VendorsPage />} />
             <Route path="application-success" element={<ApplicationSuccessPage />} />
             <Route path="track" element={<TrackApplicationPage />} />
+            <Route path="dashboard" element={<ConsumerDashboardPage />} />
+            <Route path="carbon" element={<CarbonWalletPage />} />
+            <Route path="group" element={<GroupBuyingPage />} />
           </Route>
 
           <Route path="/admin/login" element={<AdminLoginPage />} />

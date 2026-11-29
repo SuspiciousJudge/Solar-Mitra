@@ -1,7 +1,52 @@
-import { ArrowUpRight, LayoutDashboard, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Leaf, LayoutDashboard } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { ConsumerHeader } from '@/components/consumer/ConsumerHeader';
+import { AiChatWidget } from '@/components/consumer/AiChatWidget';
 import { Logo } from '@/components/shared/Logo';
+import { useCountUp } from '@/hooks/useCountUp';
+
+function AsideStats() {
+  const installations = useCountUp(12400);
+  const states = useCountUp(28);
+  const savings = useCountUp(1240);
+
+  const [co2, setCo2] = useState(2847);
+  const co2Ref = useRef(2847);
+  useEffect(() => {
+    const id = setInterval(() => {
+      co2Ref.current += Math.floor(Math.random() * 3) + 1;
+      setCo2(co2Ref.current);
+    }, 4000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <>
+      <div className="rounded-2xl bg-white/10 p-4">
+        <div className="flex items-center gap-2">
+          <Leaf className="h-4 w-4 text-solar-300" aria-hidden="true" />
+          <span className="label-sm text-solar-300">CO₂ offset today</span>
+        </div>
+        <p className="mt-1 text-2xl font-extrabold tabular-nums text-white">{co2.toLocaleString('en-IN')} kg</p>
+        <p className="mt-0.5 text-xs text-forest-100/70">by SolarMitra users across India</p>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3">
+        {[
+          { label: 'Installations', value: Math.round(installations).toLocaleString('en-IN') },
+          { label: 'States', value: Math.round(states).toString() },
+          { label: 'Avg savings/mo', value: `₹${Math.round(savings).toLocaleString('en-IN')}` },
+        ].map((stat) => (
+          <div key={stat.label} className="rounded-xl bg-white/8 p-3 text-center">
+            <p className="text-lg font-extrabold tabular-nums text-white">{stat.value}</p>
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-forest-200/70">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
 
 /**
  * Mobile-first shell. On phones it fills the viewport; on larger screens the
@@ -15,17 +60,15 @@ export function ConsumerLayout() {
         <aside className="hidden max-w-xs flex-col gap-6 text-forest-50 lg:flex">
           <Logo tone="light" showTagline />
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-solar-300">
-              <Smartphone className="h-3.5 w-3.5" aria-hidden="true" /> Consumer app preview
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-white text-balance">From electricity bill to clean energy in minutes.</h2>
+            <h2 className="text-3xl font-extrabold leading-tight text-white text-balance">From electricity bill to clean energy in minutes.</h2>
             <p className="mt-3 text-sm leading-relaxed text-forest-100/80">
-              Built for first-time digital users: vernacular, simple, and honest about estimates.
+              Vernacular, simple, and honest about estimates — built for India's first-time solar buyers.
             </p>
           </div>
+          <AsideStats />
           <Link
             to="/admin/login"
-            className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            className="mt-auto inline-flex w-fit items-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
           >
             <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> Operator dashboard
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -39,6 +82,7 @@ export function ConsumerLayout() {
           </main>
         </div>
       </div>
+      <AiChatWidget />
     </div>
   );
 }

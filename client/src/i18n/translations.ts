@@ -105,7 +105,7 @@ const en = {
   financeTitle: 'How would you like to pay?',
   financeSubtitle: 'Compare paying at once with a small monthly EMI.',
   payUpfront: 'Pay Upfront',
-  satinEmi: 'Satin Finserv EMI',
+  satinEmi: 'Green Loan EMI',
   payOnce: 'Pay once',
   upfrontNote: 'No loan needed. The system is fully yours from day one.',
   monthlyEmi: 'Monthly EMI',
@@ -155,7 +155,7 @@ const en = {
   offlineVendors: 'Showing saved demo partners (offline).',
   loadError: "We couldn't load this information. Please try again.",
   yourDetails: 'Your details',
-  yourDetailsHint: 'The partner and Satin Finserv will use this to contact you.',
+  yourDetailsHint: 'The installer partner will use this to contact you.',
   nameLabel: 'Full name',
   phoneLabel: 'Mobile number',
   locationLabel: 'Village / Town',
@@ -171,7 +171,7 @@ const en = {
 
   // Success
   successTitle: "You're on your way to cleaner energy! ☀️",
-  successSubtitle: 'Your request has been shared with {vendor} and Satin Finserv.',
+  successSubtitle: 'Your request has been shared with {vendor}.',
   applicationId: 'Application ID',
   whatNext: 'What happens next',
   tlAudit: 'Solar Audit',

@@ -19,6 +19,12 @@
 }
 
 @layer components {
+  .display     { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .heading-lg  { font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .heading-md  { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .body-lg     { font-size: 15px; font-weight: 400; line-height: 1.6; }
+  .label-sm    { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
   .sm-range {
     @apply h-2 cursor-pointer appearance-none rounded-full bg-transparent;
     background: linear-gradient(to right, #177a4e 0%, #177a4e var(--fill), #e2e8f0 var(--fill), #e2e8f0 100%);
