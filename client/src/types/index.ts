@@ -54,6 +54,7 @@ export interface Vendor {
 
 export interface BillData {
   state: string;
+  district?: string;
   monthlyUnits: number;
   monthlyBill: number;
   source: 'ocr' | 'manual';
@@ -186,6 +187,7 @@ export interface SubmittedApplication {
   id: string;
   status: ApplicationStatus;
   createdAt: string;
+  systemKW?: number;
   offline?: boolean;
 }
 
