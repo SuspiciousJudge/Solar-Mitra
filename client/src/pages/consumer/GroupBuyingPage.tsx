@@ -33,7 +33,7 @@ function DiscountTiers({ memberCount, targetSize }: { memberCount: number; targe
     { min: 8, max: 11, pct: 10 },
     { min: 12, max: 20, pct: 15 },
   ];
-  const currentTier = tiers.findLast((t) => memberCount >= t.min);
+  const currentTier = [...tiers].reverse().find((t: { min: number; max: number; pct: number }) => memberCount >= t.min);
   const nextTier = tiers.find((t) => memberCount < t.min);
   const progress = nextTier ? memberCount / nextTier.min : 1;
 

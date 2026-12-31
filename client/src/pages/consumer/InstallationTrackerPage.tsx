@@ -30,7 +30,7 @@ function getStepIndex(status: string): number {
 
 function StepTimeline({ currentStatus, timeline }: { currentStatus: string; timeline: TimelineEvent[] }) {
   const currentIdx = getStepIndex(currentStatus);
-  const timelineMap = new Map(timeline.map((e) => [e.status, e]));
+  const timelineMap = new Map<string, TimelineEvent>(timeline.map((e) => [e.status, e]));
 
   return (
     <div className="relative ml-4">
@@ -124,7 +124,7 @@ export function InstallationTrackerPage() {
 
       <Card className="p-5">
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <div className="flex items-center gap-2 text-slate-600"><User className="h-4 w-4" /> {app?.applicantName ?? contextApp.applicantName ?? '—'}</div>
+          <div className="flex items-center gap-2 text-slate-600"><User className="h-4 w-4" /> {app?.applicantName ?? (contextApp as any).applicantName ?? '—'}</div>
           <div className="flex items-center gap-2 text-slate-600"><MapPin className="h-4 w-4" /> {app?.location ?? '—'}</div>
           <div className="flex items-center gap-2 text-slate-600">☀️ {app?.systemKW ?? contextApp.systemKW ?? '—'} kW</div>
           {app?.vendorName && <div className="flex items-center gap-2 text-slate-600"><Phone className="h-4 w-4" /> {app.vendorName}</div>}
