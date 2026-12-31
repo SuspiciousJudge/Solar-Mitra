@@ -69,7 +69,7 @@ function QuoteCard({ quote, onAccept, accepted }: { quote: QuoteView; onAccept: 
 
 export function QuoteComparePage() {
   useDocumentTitle('Compare Quotes');
-  const { application, billData } = useConsumer();
+  const { application, billData, solarRecommendation } = useConsumer();
   const [quotes, setQuotes] = useState<QuoteView[]>([]);
   const [loading, setLoading] = useState(false);
   const [requested, setRequested] = useState(false);
@@ -83,7 +83,7 @@ export function QuoteComparePage() {
     if (!application?.id) return;
     setLoading(true);
     try {
-      const result = await requestQuotes(application.id, application.systemKW ?? 3, billData?.state ?? '');
+      const result = await requestQuotes(application.id, solarRecommendation?.recommendedKW ?? 3, billData?.state ?? '');
       setQuotes(result.quotes as unknown as QuoteView[]);
       setRequested(true);
       toast.success(`${result.quotesRequested} vendors notified!`);

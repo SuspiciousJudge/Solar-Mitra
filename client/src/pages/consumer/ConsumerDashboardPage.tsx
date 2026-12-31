@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { Link } from 'react-router-dom';
 import { ScreenHeading } from '@/components/consumer/ScreenHeading';
 import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
@@ -14,7 +14,7 @@ import { api, unwrap } from '@/services/api';
 import type { DashboardData } from '@/types/dashboard';
 
 const AreaChart = lazy(() => import('recharts').then((m) => ({ default: m.AreaChart })));
-const Area = lazy(() => import('recharts').then((m) => ({ default: m.Area })));
+const Area = lazy(() => import('recharts').then((m) => ({ default: m.Area as unknown as ComponentType<any> })));
 const XAxis = lazy(() => import('recharts').then((m) => ({ default: m.XAxis })));
 const YAxis = lazy(() => import('recharts').then((m) => ({ default: m.YAxis })));
 const CartesianGrid = lazy(() => import('recharts').then((m) => ({ default: m.CartesianGrid })));
@@ -123,7 +123,7 @@ export function ConsumerDashboardPage() {
     );
   }
 
-  const systemKW = solarRecommendation?.recommendedKW ?? application.systemKW ?? 3;
+  const systemKW = solarRecommendation?.recommendedKW ?? 3;
   const chartData = dashData?.historicalGeneration.map((d, i) => ({
     month: `M${i + 1}`,
     actual: d.savingsINR,
@@ -146,7 +146,7 @@ export function ConsumerDashboardPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                   <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#94a3b8' }} tickLine={false} axisLine={false} />
                   <YAxis hide />
-                  <Tooltip formatter={(v: number) => [formatINR(v), 'Savings']} contentStyle={{ borderRadius: 12, fontSize: 12 }} />
+                  <Tooltip formatter={(v) => [formatINR(Number(v)), 'Savings']} contentStyle={{ borderRadius: 12, fontSize: 12 }} />
                   <Area type="monotone" dataKey="actual" stroke="#177a4e" fill="#dcfce7" strokeWidth={2} dot={false} />
                 </AreaChart>
               </ResponsiveContainer>

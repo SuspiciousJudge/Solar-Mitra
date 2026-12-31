@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/card';
 import { useConsumer } from '@/context/ConsumerContext';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { api, unwrap } from '@/services/api';
-import type { Application, TimelineEvent } from '@/types';
+import type { TimelineEvent, TrackedApplication } from '@/types';
 
 const INSTALLATION_STEPS = [
   { key: 'Submitted', label: 'Application Submitted', icon: '📋' },
@@ -30,7 +30,7 @@ function getStepIndex(status: string): number {
 
 function StepTimeline({ currentStatus, timeline }: { currentStatus: string; timeline: TimelineEvent[] }) {
   const currentIdx = getStepIndex(currentStatus);
-  const timelineMap = new Map(timeline.map((e) => [e.status, e]));
+  const timelineMap = new Map<string, TimelineEvent>(timeline.map((e) => [e.status, e]));
 
   return (
     <div className="relative ml-4">
@@ -87,24 +87,14 @@ function StepTimeline({ currentStatus, timeline }: { currentStatus: string; time
 
 export function InstallationTrackerPage() {
   useDocumentTitle('Installation Tracker');
-  const { application: contextApp } = useConsumer();
-  const [app, setApp] = useState<Application | null>(null);
+  const { application: contextApp, applicant, solarRecommendation } = useConsumer();
+  const [app, setApp] = useState<TrackedApplication | null>(null);
 
   useEffect(() => {
     if (!contextApp?.id) return;
-    unwrap<{ id: string; applicantFirstName: string; systemKW: number; vendorName?: string; status: string; timeline: TimelineEvent[]; createdAt: string; updatedAt: string }>(
-      api.get(`/applications/${encodeURIComponent(contextApp.id)}/track`),
-    ).then((data) => {
-      setApp({
-        ...contextApp,
-        status: data.status as Application['status'],
-        timeline: data.timeline,
-        vendorName: data.vendorName,
-        systemKW: data.systemKW ?? contextApp.systemKW ?? 3,
-      } as Application);
-    }).catch(() => {
-      if (contextApp) setApp(contextApp as unknown as Application);
-    });
+    unwrap<TrackedApplication>(api.get(`/applications/${encodeURIComponent(contextApp.id)}/track`))
+      .then(setApp)
+      .catch(() => setApp(null));
   }, [contextApp]);
 
   if (!contextApp) {
@@ -124,9 +114,9 @@ export function InstallationTrackerPage() {
 
       <Card className="p-5">
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <div className="flex items-center gap-2 text-slate-600"><User className="h-4 w-4" /> {app?.applicantName ?? contextApp.applicantName ?? '—'}</div>
-          <div className="flex items-center gap-2 text-slate-600"><MapPin className="h-4 w-4" /> {app?.location ?? '—'}</div>
-          <div className="flex items-center gap-2 text-slate-600">☀️ {app?.systemKW ?? contextApp.systemKW ?? '—'} kW</div>
+          <div className="flex items-center gap-2 text-slate-600"><User className="h-4 w-4" /> {app?.applicantFirstName ?? applicant?.name ?? '—'}</div>
+          <div className="flex items-center gap-2 text-slate-600"><MapPin className="h-4 w-4" /> {applicant?.location ?? '—'}</div>
+          <div className="flex items-center gap-2 text-slate-600">☀️ {app?.systemKW ?? solarRecommendation?.recommendedKW ?? '—'} kW</div>
           {app?.vendorName && <div className="flex items-center gap-2 text-slate-600"><Phone className="h-4 w-4" /> {app.vendorName}</div>}
         </div>
       </Card>

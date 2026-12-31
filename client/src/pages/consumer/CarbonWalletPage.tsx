@@ -84,7 +84,7 @@ export function CarbonWalletPage() {
       .catch(() => { /* silent */ });
   }, [application?.id]);
 
-  const systemKW = solarRecommendation?.recommendedKW ?? application?.systemKW ?? 3;
+  const systemKW = solarRecommendation?.recommendedKW ?? 3;
   const co2Impact = calculateCO2Impact(systemKW);
   const kgCO2 = Math.round(co2Impact.estimatedCO2OffsetTonnes * 1000);
   const trees = co2Impact.equivalentTrees;
@@ -95,7 +95,7 @@ export function CarbonWalletPage() {
   const co2Animated = useCountUp(kgCO2);
   const creditsAnimated = useCountUp(carbonCredits);
 
-  const city = billData?.district ?? billData?.state ?? 'India';
+  const city = billData?.state ?? 'India';
 
   const downloadCertificate = useCallback(() => {
     const canvas = canvasRef.current;

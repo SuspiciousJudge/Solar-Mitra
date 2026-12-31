@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
 import { Download, Share2, TrendingUp } from 'lucide-react';
 import { toast } from 'sonner';
 import { ScreenHeading } from '@/components/consumer/ScreenHeading';
@@ -13,9 +13,9 @@ import { formatINR, formatNumber } from '@/utils/format';
 import { getAnnualReport, type AnnualReport } from '@/services/featureServices';
 
 const AreaChart = lazy(() => import('recharts').then((m) => ({ default: m.AreaChart })));
-const Area = lazy(() => import('recharts').then((m) => ({ default: m.Area })));
+const Area = lazy(() => import('recharts').then((m) => ({ default: m.Area as unknown as ComponentType<any> })));
 const BarChart = lazy(() => import('recharts').then((m) => ({ default: m.BarChart })));
-const Bar = lazy(() => import('recharts').then((m) => ({ default: m.Bar })));
+const Bar = lazy(() => import('recharts').then((m) => ({ default: m.Bar as unknown as ComponentType<any> })));
 const XAxis = lazy(() => import('recharts').then((m) => ({ default: m.XAxis })));
 const YAxis = lazy(() => import('recharts').then((m) => ({ default: m.YAxis })));
 const CartesianGrid = lazy(() => import('recharts').then((m) => ({ default: m.CartesianGrid })));
@@ -154,7 +154,7 @@ export function AnnualReportPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                 <XAxis dataKey="month" tick={{ fontSize: 9, fill: '#94a3b8' }} />
                 <YAxis hide />
-                <Tooltip formatter={(v: number) => [formatINR(v), 'Savings']} contentStyle={{ borderRadius: 12, fontSize: 12 }} />
+                <Tooltip formatter={(v) => [formatINR(Number(v)), 'Savings']} contentStyle={{ borderRadius: 12, fontSize: 12 }} />
                 <Area type="monotone" dataKey="savingsINR" stroke="#177a4e" fill="#dcfce7" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
@@ -171,7 +171,7 @@ export function AnnualReportPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                 <XAxis dataKey="month" tick={{ fontSize: 9, fill: '#94a3b8' }} />
                 <YAxis hide />
-                <Tooltip formatter={(v: number) => [`${v} kWh`, 'Generation']} contentStyle={{ borderRadius: 12, fontSize: 12 }} />
+                <Tooltip formatter={(v) => [`${Number(v)} kWh`, 'Generation']} contentStyle={{ borderRadius: 12, fontSize: 12 }} />
                 <Bar dataKey="generationKwh" fill="#eab308" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Plus, TrendingUp, TrendingDown, Sun } from 'lucide-react';
 import { toast } from 'sonner';
 import { ScreenHeading } from '@/components/consumer/ScreenHeading';
@@ -12,7 +12,7 @@ import { formatINR } from '@/utils/format';
 import { addBillEntry, getBillAnalysis, type BillAnalysis } from '@/services/featureServices';
 
 const BarChart = lazy(() => import('recharts').then((m) => ({ default: m.BarChart })));
-const Bar = lazy(() => import('recharts').then((m) => ({ default: m.Bar })));
+const Bar = lazy(() => import('recharts').then((m) => ({ default: m.Bar as unknown as ComponentType<any> })));
 const XAxis = lazy(() => import('recharts').then((m) => ({ default: m.XAxis })));
 const YAxis = lazy(() => import('recharts').then((m) => ({ default: m.YAxis })));
 const CartesianGrid = lazy(() => import('recharts').then((m) => ({ default: m.CartesianGrid })));
@@ -157,7 +157,7 @@ export function BillPatternPage() {
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                       <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#94a3b8' }} />
                       <YAxis hide />
-                      <Tooltip formatter={(v: number, name: string) => [name === 'amount' ? formatINR(v) : `${v} kWh`, name === 'amount' ? 'Bill' : 'Units']} />
+                      <Tooltip formatter={(v, name) => [name === 'amount' ? formatINR(Number(v)) : `${Number(v)} kWh`, name === 'amount' ? 'Bill' : 'Units']} />
                       <Bar dataKey="units" fill="#177a4e" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
