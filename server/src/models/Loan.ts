@@ -17,7 +17,7 @@ const loanSchema = new Schema<LoanDoc>(
     annualInterestRate: { type: Number, required: true },
     tenureMonths: { type: Number, required: true },
     emi: { type: Number, required: true },
-    lender: { type: String, default: 'Satin Finserv' },
+    lender: { type: String, default: 'SolarMitra Finance' },
     status: { type: String, enum: ['Requested', 'Approved', 'Rejected', 'Disbursed'], default: 'Requested' },
   },
   { timestamps: true },

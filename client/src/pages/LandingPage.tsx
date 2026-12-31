@@ -30,7 +30,7 @@ const FLOW = [
   { icon: Receipt, title: 'Electricity Bill', text: 'Upload or type your monthly usage' },
   { icon: SolarPanel, title: 'Solar Audit', text: 'Right-sized rooftop recommendation' },
   { icon: Landmark, title: 'Government Subsidy', text: 'Central + state support estimated' },
-  { icon: Banknote, title: 'Affordable EMI', text: 'Green loan by Satin Finserv' },
+  { icon: Banknote, title: 'Affordable EMI', text: 'Flexible green loan financing' },
   { icon: BadgeCheck, title: 'Verified Vendor', text: 'MNRE-empanelled local installers' },
   { icon: Leaf, title: 'Clean Energy', text: 'Lower bills, lower emissions' },
 ];
@@ -220,7 +220,7 @@ export function LandingPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <p className="text-sm font-bold uppercase tracking-wider text-solar-300">For Satin Finserv</p>
+                <p className="text-sm font-bold uppercase tracking-wider text-solar-300">For Lenders & Operators</p>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">A green-finance funnel with measurable climate impact</h2>
               </div>
               <Link to="/admin/login" className={buttonVariants({ variant: 'solar', size: 'lg' })}>
@@ -255,7 +255,7 @@ export function LandingPage() {
       <footer className="border-t border-slate-100 py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-sm text-slate-500 sm:flex-row sm:px-6">
           <Logo />
-          <p className="text-center">SANKALP by Satin Finserv — The Climate Edition · Hackathon prototype with demo policy assumptions.</p>
+          <p className="text-center">SolarMitra · Hackathon prototype with demo policy assumptions.</p>
         </div>
       </footer>
     </div>

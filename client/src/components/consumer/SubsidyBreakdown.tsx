@@ -52,6 +52,11 @@ export function SubsidyBreakdown({ recommendation }: { recommendation: SolarReco
         {t('totalSubsidy')}: <span className="tabular-nums">{formatINR(recommendation.totalSubsidy)}</span>
       </p>
       {!recommendation.stateSupported && <p className="mt-2 text-xs text-slate-500">{t('noStateTopUp')}</p>}
+      {recommendation.recommendedKW !== Math.floor(recommendation.recommendedKW) && (
+        <p className="mt-2 text-xs text-slate-500">
+          Subsidy calculated for {Math.floor(recommendation.recommendedKW)} kW — government tiers use whole numbers
+        </p>
+      )}
     </Card>
   );
 }

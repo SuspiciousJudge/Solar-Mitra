@@ -478,6 +478,7 @@ export function buildRegional(input: AnalyticsInput): RegionalPoint[] {
     const credited = scoped.matchedTransactions.filter(
       (transaction) => transaction.state === region.name && transaction.kind === 'Subsidy Credited' && inPeriod(transaction.at, period),
     );
+    const avgSavings = live.length > 0 ? round(sum(live.map((a) => a.estimatedMonthlySavings)) / live.length) : 0;
     return {
       state: region.name,
       code: region.code,
@@ -489,6 +490,7 @@ export function buildRegional(input: AnalyticsInput): RegionalPoint[] {
       loansINR: round(sum(loans.map((transaction) => transaction.amountINR))),
       loansLakh: round(sum(loans.map((transaction) => transaction.amountINR)) / 100_000, 2),
       subsidyCreditedINR: round(sum(credited.map((transaction) => transaction.amountINR))),
+      avgSavings,
     };
   });
 }

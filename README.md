@@ -4,8 +4,6 @@
 
 **Tagline:** *Your roof can power your future.*
 
-[![CI/CD](https://github.com/SuspiciousJudge/Solar-Mitra/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/SuspiciousJudge/Solar-Mitra/actions/workflows/ci-cd.yml)
-[![Health Check](https://github.com/SuspiciousJudge/Solar-Mitra/actions/workflows/health-check.yml/badge.svg)](https://github.com/SuspiciousJudge/Solar-Mitra/actions/workflows/health-check.yml)
 ![Docker](https://img.shields.io/badge/docker-ghcr.io-2496ED?logo=docker&logoColor=white)
 
 🌐 **Live deployment:** <https://dk57cxucy0xlq.cloudfront.net/> · 🩺 **API health:** <https://dk57cxucy0xlq.cloudfront.net/api/health>
@@ -49,6 +47,25 @@ A guided eight-stage flow goes from **electricity details → personal & KYC →
 - **Settings** — reset the demo, inspect the dataset
 
 **For installers:** `/provider` — apply as a SolarMitra partner (7-step onboarding), track review status, and (once approved) see assigned household leads.
+
+### New: 14 unique consumer features (v2)
+
+| # | Feature | Route | What it does |
+| --- | --- | --- | --- |
+| 1 | **Installation Tracker** | `/consumer/tracker` | Zomato-style 11-step visual timeline from application to completion with dates, notes, and responsible person |
+| 2 | **Multi-Vendor Quotes** | `/consumer/quotes` | Request quotes from up to 5 verified vendors, compare price/equipment/warranty/timeline side-by-side, accept the best |
+| 3 | **Maintenance Calendar** | `/consumer/maintenance` | Location-aware schedule (dusty cities = 14-day cleaning, coastal = 30-day), inverter checks, warranty expiry alerts, recurring tasks |
+| 4 | **Document Vault** | `/consumer/vault` | 11-category solar document locker (bills, warranty, DISCOM approval, net metering, etc.) with expiry alerts |
+| 5 | **Referral Engine** | `/consumer/referral` | Generate unique referral codes, WhatsApp sharing, track referrals and carbon credit rewards |
+| 6 | **Bill Pattern Intelligence** | `/consumer/bills` | Upload 3–12 months of bills for seasonal analysis, peak/low detection, year-over-year trends, best install month |
+| 7 | **EV + Solar Calculator** | `/consumer/ev-calculator` | Calculate extra solar panels needed to charge an EV for free; breakeven analysis vs petrol costs |
+| 8 | **Usage Optimizer** | `/consumer/optimizer` | Smart tips to maximize solar self-consumption with estimated savings per tip (ToD tariff, appliance shifting, LED, star-rated) |
+| 9 | **Community Solar Wall** | `/consumer/community` | Verified installations feed by state/pincode with aggregate stats — social proof for prospects |
+| 10 | **Government Scheme Aggregator** | `/consumer/schemes` | 14 central + state schemes (PM Surya Ghar, KUSUM, NABARD, MSME, 7 state schemes) with eligibility checker |
+| 11 | **Annual Solar Report** | `/consumer/report` | Downloadable annual performance report with generation/savings charts, breakeven progress, CO₂ impact |
+| 12 | **Housing Society Dashboard** | `/consumer/society` | Aggregate dashboard for housing societies — total capacity, per-flat savings split, society-wide CO₂ impact |
+| 13 | **Vendor Trust Score** | Via vendor cards | Composite trust score from quality/timeliness/communication ratings, verified reviews, installation count, years in business |
+| 14 | **ROI Countdown** | Enhanced dashboard | Live breakeven progress bar, cumulative savings counter, projected annual savings |
 
 ### Operator roles (enforced by the API, mirrored in the UI)
 

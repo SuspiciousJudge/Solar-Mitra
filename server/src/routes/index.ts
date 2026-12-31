@@ -10,6 +10,17 @@ import * as transactions from '../controllers/transactionController';
 import * as users from '../controllers/userController';
 import * as vendors from '../controllers/vendorController';
 import * as provider from '../controllers/providerController';
+import { getDashboard } from '../controllers/dashboardController';
+import * as groups from '../controllers/groupController';
+import { postChat } from '../controllers/aiController';
+import * as quotes from '../controllers/quoteController';
+import * as vault from '../controllers/documentVaultController';
+import * as referrals from '../controllers/referralController';
+import * as maintenance from '../controllers/maintenanceController';
+import * as reviews from '../controllers/reviewController';
+import * as billHistory from '../controllers/billHistoryController';
+import * as community from '../controllers/communityController';
+import * as features from '../controllers/featureController';
 import { optionalAuth, requireAuth, requireOperator, requireProvider, requireRole } from '../middleware/auth';
 import { loginLimiter } from '../middleware/rateLimit';
 import { validate } from '../middleware/validate';
@@ -96,6 +107,17 @@ router.get('/analytics/regional', ...requireOperator, validate(filterQuerySchema
 router.get('/analytics/funnel', ...requireOperator, validate(filterQuerySchema, 'query'), asyncHandler(analytics.getFunnel));
 router.get('/analytics/money-flow', ...requireOperator, validate(filterQuerySchema, 'query'), asyncHandler(analytics.getTransactionSummary));
 
+// Post-install dashboard
+router.get('/dashboard/:applicationId', requireAuth, asyncHandler(getDashboard));
+
+// AI Solar Advisor
+router.post('/ai/chat', asyncHandler(postChat));
+
+// Group buying pools
+router.post('/groups', asyncHandler(groups.createGroup));
+router.get('/groups/:code', asyncHandler(groups.getGroup));
+router.post('/groups/:code/join', asyncHandler(groups.joinGroup));
+
 // Demo controls
 router.post('/demo/reset', requireAuth, requireRole('admin'), asyncHandler(resetDemo));
 
@@ -178,3 +200,58 @@ router.post(
 );
 router.post('/operator/providers/:vendorId/suspend', requireAuth, requireRole('admin'), validate(suspendSchema), asyncHandler(provider.operatorSuspend));
 router.post('/operator/providers/:vendorId/reinstate', requireAuth, requireRole('admin'), validate(suspendSchema), asyncHandler(provider.operatorReinstate));
+
+// ── Multi-Vendor Quotes ──────────────────────────────────────────────────────
+router.post('/quotes/request', asyncHandler(quotes.requestQuotes));
+router.post('/quotes/:quoteId/submit', asyncHandler(quotes.submitQuote));
+router.get('/quotes/application/:applicationId', asyncHandler(quotes.listQuotes));
+router.post('/quotes/:quoteId/accept', asyncHandler(quotes.acceptQuote));
+
+// ── Document Vault ───────────────────────────────────────────────────────────
+router.post('/vault/documents', asyncHandler(vault.addDocument));
+router.get('/vault/:applicationId', asyncHandler(vault.listDocuments));
+router.get('/vault/:applicationId/expiring', asyncHandler(vault.getExpiringDocuments));
+router.delete('/vault/documents/:docId', asyncHandler(vault.deleteDocument));
+
+// ── Referral Engine ──────────────────────────────────────────────────────────
+router.post('/referrals', asyncHandler(referrals.createReferral));
+router.post('/referrals/use', asyncHandler(referrals.useReferral));
+router.get('/referrals/stats/:phone', asyncHandler(referrals.getReferralStats));
+router.get('/referrals/lookup/:code', asyncHandler(referrals.lookupReferral));
+
+// ── Maintenance Calendar ─────────────────────────────────────────────────────
+router.post('/maintenance/generate', asyncHandler(maintenance.generateSchedule));
+router.get('/maintenance/:applicationId', asyncHandler(maintenance.listTasks));
+router.post('/maintenance/:taskId/complete', asyncHandler(maintenance.completeTask));
+router.post('/maintenance/:taskId/skip', asyncHandler(maintenance.skipTask));
+
+// ── Vendor Reviews & Trust Score ─────────────────────────────────────────────
+router.post('/reviews', asyncHandler(reviews.submitReview));
+router.get('/reviews/vendor/:vendorId', asyncHandler(reviews.getVendorReviews));
+router.get('/reviews/vendor/:vendorId/trust', asyncHandler(reviews.getVendorTrustScore));
+
+// ── Bill History & Pattern Intelligence ──────────────────────────────────────
+router.post('/bills', asyncHandler(billHistory.addBillEntry));
+router.get('/bills/:phone', asyncHandler(billHistory.getBillHistory));
+router.get('/bills/:phone/analysis', asyncHandler(billHistory.getBillAnalysis));
+
+// ── Community Solar Wall ─────────────────────────────────────────────────────
+router.post('/community/publish', asyncHandler(community.publishInstallation));
+router.get('/community/wall', asyncHandler(community.getCommunityWall));
+router.get('/community/nearby/:pinCode', asyncHandler(community.getNearbyStats));
+
+// ── EV Charging Calculator ───────────────────────────────────────────────────
+router.post('/calculator/ev', asyncHandler(features.calculateEV));
+
+// ── Usage Optimizer ──────────────────────────────────────────────────────────
+router.get('/optimizer/tips', asyncHandler(features.getUsageTips));
+
+// ── Government Scheme Aggregator ─────────────────────────────────────────────
+router.get('/schemes/all', asyncHandler(features.listSchemes));
+router.post('/schemes/eligibility', asyncHandler(features.checkEligibility));
+
+// ── Society Dashboard ────────────────────────────────────────────────────────
+router.get('/society/:code/dashboard', asyncHandler(features.getSocietyDashboard));
+
+// ── Annual Report ────────────────────────────────────────────────────────────
+router.get('/report/:applicationId/annual', asyncHandler(features.getAnnualReport));

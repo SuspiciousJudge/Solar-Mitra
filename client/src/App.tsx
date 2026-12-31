@@ -20,6 +20,9 @@ const FinancingPage = lazyNamed(() => import('@/pages/consumer/FinancingPage'), 
 const VendorsPage = lazyNamed(() => import('@/pages/consumer/VendorsPage'), 'VendorsPage');
 const ApplicationSuccessPage = lazyNamed(() => import('@/pages/consumer/ApplicationSuccessPage'), 'ApplicationSuccessPage');
 const TrackApplicationPage = lazyNamed(() => import('@/pages/consumer/TrackApplicationPage'), 'TrackApplicationPage');
+const ConsumerDashboardPage = lazyNamed(() => import('@/pages/consumer/ConsumerDashboardPage'), 'ConsumerDashboardPage');
+const CarbonWalletPage = lazyNamed(() => import('@/pages/consumer/CarbonWalletPage'), 'CarbonWalletPage');
+const GroupBuyingPage = lazyNamed(() => import('@/pages/consumer/GroupBuyingPage'), 'GroupBuyingPage');
 const LoginPage = lazyNamed(() => import('@/pages/auth/LoginPage'), 'LoginPage');
 
 const AdminLayout = lazyNamed(() => import('@/layouts/AdminLayout'), 'AdminLayout');
@@ -41,6 +44,18 @@ const ProviderStatusPage = lazyNamed(() => import('@/pages/provider/ProviderStat
 const ProviderDashboardPage = lazyNamed(() => import('@/pages/provider/ProviderDashboardPage'), 'ProviderDashboardPage');
 const ProviderApplicationsPage = lazyNamed(() => import('@/pages/admin/ProviderApplicationsPage'), 'ProviderApplicationsPage');
 const ProviderApplicationReviewPage = lazyNamed(() => import('@/pages/admin/ProviderApplicationReviewPage'), 'ProviderApplicationReviewPage');
+const InstallationTrackerPage = lazyNamed(() => import('@/pages/consumer/InstallationTrackerPage'), 'InstallationTrackerPage');
+const QuoteComparePage = lazyNamed(() => import('@/pages/consumer/QuoteComparePage'), 'QuoteComparePage');
+const MaintenanceCalendarPage = lazyNamed(() => import('@/pages/consumer/MaintenanceCalendarPage'), 'MaintenanceCalendarPage');
+const DocumentVaultPage = lazyNamed(() => import('@/pages/consumer/DocumentVaultPage'), 'DocumentVaultPage');
+const ReferralPage = lazyNamed(() => import('@/pages/consumer/ReferralPage'), 'ReferralPage');
+const BillPatternPage = lazyNamed(() => import('@/pages/consumer/BillPatternPage'), 'BillPatternPage');
+const EVCalculatorPage = lazyNamed(() => import('@/pages/consumer/EVCalculatorPage'), 'EVCalculatorPage');
+const UsageOptimizerPage = lazyNamed(() => import('@/pages/consumer/UsageOptimizerPage'), 'UsageOptimizerPage');
+const CommunityWallPage = lazyNamed(() => import('@/pages/consumer/CommunityWallPage'), 'CommunityWallPage');
+const SchemeAggregatorPage = lazyNamed(() => import('@/pages/consumer/SchemeAggregatorPage'), 'SchemeAggregatorPage');
+const AnnualReportPage = lazyNamed(() => import('@/pages/consumer/AnnualReportPage'), 'AnnualReportPage');
+const SocietyDashboardPage = lazyNamed(() => import('@/pages/consumer/SocietyDashboardPage'), 'SocietyDashboardPage');
 const NotFoundPage = lazyNamed(() => import('@/pages/NotFoundPage'), 'NotFoundPage');
 
 export default function App() {
@@ -71,6 +86,21 @@ export default function App() {
             <Route path="vendors" element={<VendorsPage />} />
             <Route path="application-success" element={<ApplicationSuccessPage />} />
             <Route path="track" element={<TrackApplicationPage />} />
+            <Route path="dashboard" element={<ConsumerDashboardPage />} />
+            <Route path="carbon" element={<CarbonWalletPage />} />
+            <Route path="group" element={<GroupBuyingPage />} />
+            <Route path="tracker" element={<InstallationTrackerPage />} />
+            <Route path="quotes" element={<QuoteComparePage />} />
+            <Route path="maintenance" element={<MaintenanceCalendarPage />} />
+            <Route path="vault" element={<DocumentVaultPage />} />
+            <Route path="referral" element={<ReferralPage />} />
+            <Route path="bills" element={<BillPatternPage />} />
+            <Route path="ev-calculator" element={<EVCalculatorPage />} />
+            <Route path="optimizer" element={<UsageOptimizerPage />} />
+            <Route path="community" element={<CommunityWallPage />} />
+            <Route path="schemes" element={<SchemeAggregatorPage />} />
+            <Route path="report" element={<AnnualReportPage />} />
+            <Route path="society" element={<SocietyDashboardPage />} />
           </Route>
 
           <Route path="/admin/login" element={<AdminLoginPage />} />

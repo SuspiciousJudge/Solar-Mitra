@@ -25,6 +25,10 @@ const SavingsComparisonChart = lazy(() =>
   import('@/components/charts/SavingsComparisonChart').then((m) => ({ default: m.SavingsComparisonChart })),
 );
 
+const TariffForecast = lazy(() =>
+  import('@/components/consumer/TariffForecast').then((m) => ({ default: m.TariffForecast })),
+);
+
 type Mode = FinancingChoice['mode'];
 
 function FinancingContent() {
@@ -109,10 +113,10 @@ function FinancingContent() {
               <Card className="overflow-hidden">
                 <div className="bg-gradient-to-br from-forest-700 to-forest-900 p-5 text-white">
                   <p className="text-sm font-semibold text-forest-100">{t('monthlyEmi')}</p>
-                  <p className="mt-1 flex items-baseline gap-1">
-                    <AnimatedNumber value={emi} format={formatINR} duration={0.6} className="text-5xl font-extrabold tracking-tight" />
-                    <span className="text-lg font-bold text-forest-200">{t('perMonth')}</span>
-                  </p>
+                  <div className="mt-1 flex min-w-0 items-baseline gap-1 overflow-hidden">
+                    <AnimatedNumber value={emi} format={formatINR} duration={0.6} className="truncate text-4xl font-extrabold tracking-tight sm:text-5xl" />
+                    <span className="shrink-0 text-lg font-bold text-forest-200">{t('perMonth')}</span>
+                  </div>
                   <p className="mt-2 text-sm text-forest-100">
                     {formatINR(terms.loanAmount)} · {t('emiTerms', { months: terms.tenureMonths, rate: terms.interestRate })}
                   </p>
@@ -149,6 +153,18 @@ function FinancingContent() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {mode === 'emi' && (
+          <Suspense fallback={<Skeleton className="h-64 w-full" />}>
+            <TariffForecast
+              currentBill={currentBill}
+              emi={emi}
+              monthlySavings={solarRecommendation.estimatedMonthlySavings}
+              tenureMonths={terms.tenureMonths}
+              state={billData.state}
+            />
+          </Suspense>
+        )}
 
         <Disclaimer tone="yellow">{t('financialDisclaimer')}</Disclaimer>
       </PageTransition>

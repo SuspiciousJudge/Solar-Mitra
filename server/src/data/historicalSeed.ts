@@ -223,7 +223,7 @@ export function buildTimeline(context: TimelineContext): BuiltTimeline {
       milestone === 'Loan Sanctioned' || milestone === 'Loan Disbursed' || milestone === 'Subsidy Credited' ? 'finance' : 'agent';
     const notes: Partial<Record<ApplicationStatus, string>> = {
       Approved: 'Documents verified — application approved',
-      'Loan Sanctioned': 'Loan sanctioned by Satin Finserv credit team',
+      'Loan Sanctioned': 'Loan sanctioned by SolarMitra Finance credit team',
       'Loan Disbursed': 'Loan amount disbursed to the vendor',
       'Installation Scheduled': 'Vendor confirmed installation slot',
       Installed: 'Installation completed by the vendor',

@@ -31,3 +31,35 @@ export function generateDocumentId(): string {
 export function generateUserId(prefix = 'U-PRV'): string {
   return `${prefix}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
 }
+
+export function generateQuoteId(): string {
+  return `QT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+export function generateVaultDocId(): string {
+  return `VD-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+export function generateReferralCode(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  const bytes = crypto.randomBytes(6);
+  for (let i = 0; i < 6; i++) code += chars[bytes[i] % chars.length];
+  return code;
+}
+
+export function generateMaintenanceTaskId(): string {
+  return `MT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+export function generateReviewId(): string {
+  return `RV-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+export function generateBillEntryId(): string {
+  return `BL-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+export function generateCommunityPostId(): string {
+  return `CP-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}

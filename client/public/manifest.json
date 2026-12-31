@@ -1,0 +1,12 @@
+{
+  "name": "SolarMitra — Your Solar Friend",
+  "short_name": "SolarMitra",
+  "description": "Rooftop solar guide for Indian households",
+  "start_url": "/consumer/onboarding",
+  "display": "standalone",
+  "background_color": "#0f402e",
+  "theme_color": "#0f402e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

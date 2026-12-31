@@ -428,6 +428,7 @@ export interface RegionalPoint {
   loansINR: number;
   loansLakh: number;
   subsidyCreditedINR: number;
+  avgSavings: number;
 }
 
 export interface TransactionSummary {
