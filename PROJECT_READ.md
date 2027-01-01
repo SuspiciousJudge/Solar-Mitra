@@ -13,7 +13,7 @@
 A mobile-first, multilingual rooftop-solar adoption platform that guides Indian households from electricity-bill analysis to a submitted installer booking, while giving lender operators a complete pipeline dashboard.
 
 ## Detailed Description
-SolarMitra was built for the **SANKALP by Satin Finserv — The Climate Edition** hackathon. It addresses five real barriers that prevent rural and semi-urban Indian households from adopting rooftop solar: information gaps, subsidy confusion, upfront cost, installer trust, and language/digital literacy.
+SolarMitra addresses five real barriers that prevent rural and semi-urban Indian households from adopting rooftop solar: information gaps, subsidy confusion, upfront cost, installer trust, and language/digital literacy.
 
 The platform has three user-facing surfaces:
 1. **Consumer app** (`/consumer`) — an 8-stage guided mobile-first journey from bill upload to installer booking
@@ -57,7 +57,7 @@ Single Express server hosts API (`/api/*`) + React SPA (`client/dist`). Data lay
 ---
 
 ## 30-Second Explanation
-"SolarMitra is a full-stack rooftop-solar adoption platform I built for the Satin Finserv climate hackathon. It guides Indian households through a multilingual mobile journey — bill OCR, solar sizing, subsidy calculation, EMI comparison, and installer booking — while giving lender operators a real-time dashboard to manage the full pipeline from application to subsidy credit. The whole stack is TypeScript: React + Vite on the front end, Express on the back end, deployed on AWS CloudFront."
+"SolarMitra is a full-stack rooftop-solar adoption platform. It guides Indian households through a multilingual mobile journey — bill OCR, solar sizing, subsidy calculation, EMI comparison, and installer booking — while giving lender operators a real-time dashboard to manage the full pipeline from application to subsidy credit. The whole stack is TypeScript: React + Vite on the front end, Express on the back end, deployed on AWS CloudFront."
 
 ## 1-Minute Explanation
 "SolarMitra solves five barriers to rooftop solar adoption: information, subsidy confusion, upfront cost, installer trust, and language. On the consumer side, a household uploads their electricity bill, our OCR reads it, we size a solar system, calculate central plus state subsidies, show an EMI comparison against paying upfront, let them pick a verified installer, and submit. On the operator side, admins and field agents see a full lead pipeline with SLA ageing, role-gated status transitions, and CSV exports. A finance desk records loan sanctions, disbursements, and subsidy credits in a money-flow ledger. Solar installers apply through a 7-step onboarding flow with document upload and operator review.
@@ -100,13 +100,13 @@ Traditionally, a household would need to: contact multiple installers for quotes
 - **OCR + calculator**: Bill upload → automatic system sizing → subsidy calculation → EMI vs upfront comparison, all in one screen flow
 - **Verified installer network**: Only `active=true&verified=true` vendors appear; onboarded vendors went through a document review and checklist
 - **Multilingual**: 4 languages (en/hi/gu/ta) with self-hosted fonts that work offline
-- **Green loan integration**: Satin Finserv's reducing-balance EMI is offered inline, with an affordability indicator (Comfortable / Moderate / High)
+- **Green loan integration**: Reducing-balance EMI is offered inline, with an affordability indicator (Comfortable / Moderate / High)
 - **Full pipeline**: The lender's operators see every application from submission to subsidy credit, with SLA alerts and CSV exports
 
 ## Who Would Use It
 - Households with monthly electricity bills of ₹1,000–₹5,000 in states with strong solar policies (Uttar Pradesh, Gujarat, Tamil Nadu, Rajasthan, Maharashtra)
 - Rural/semi-urban DISCOM customers with stable grid connections and owned rooftops
-- Satin Finserv's field agents and finance desk
+- Field agents and finance desk operators
 - Solar installation companies seeking a lender-vetted channel
 
 ## Which Industries Could Use Something Similar
@@ -697,7 +697,7 @@ CRM view of an application. Keeps: applicationId (unique), name, phone, state, d
 Stores the output of a pre-application audit: auditId, userId, state, district, discom, bill fields, recommendedKW, costs, subsidies, generation/savings estimates.
 
 ### Loan (`server/src/models/Loan.ts`)
-applicationId (unique), principal, annualInterestRate, tenureMonths, emi, lender (default 'Satin Finserv'), status (Requested/Approved/Rejected/Disbursed).
+applicationId (unique), principal, annualInterestRate, tenureMonths, emi, lender (default 'SolarMitra Finance'), status (Requested/Approved/Rejected/Disbursed).
 
 ### ProviderApplication (`server/src/models/ProviderApplication.ts`)
 applicationId (unique), userId, status, businessDetails/statutory/credentials/experience/serviceArea/bank/contact (all Mixed), completeness (Number), missing ([String]), riskFlags ([String]), checklist (Mixed), documents (Mixed), timeline (Mixed), tier, changeRequest, rejectReason, suspendReason.
@@ -1833,7 +1833,7 @@ Same as OCR fails — handled. The model is pre-trained inside the tesseract.js 
 | Bank verification | Simulated (demo) | Real penny-drop API (Razorpay, Cashfree) |
 | Subsidy calculation | Demo assumptions | Real-time DISCOM/state policy lookup; version-controlled policy config |
 | Compliance | None | PCI DSS for payments; RBI NBFC guidelines for loan operations; IT Act 2000 |
-| Multi-tenancy | Single lender (Satin Finserv) | Multi-tenant with lender-specific branding, policies, and data isolation |
+| Multi-tenancy | Single lender | Multi-tenant with lender-specific branding, policies, and data isolation |
 
 ---
 

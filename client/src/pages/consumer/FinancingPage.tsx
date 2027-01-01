@@ -82,7 +82,7 @@ function FinancingContent() {
           onChange={changeMode}
           options={[
             { value: 'upfront', label: <><Wallet className="h-4 w-4" aria-hidden="true" /> {t('payUpfront')}</> },
-            { value: 'emi', label: <><Banknote className="h-4 w-4" aria-hidden="true" /> {t('satinEmi')}</> },
+            { value: 'emi', label: <><Banknote className="h-4 w-4" aria-hidden="true" /> {t('greenLoanEmi')}</> },
           ]}
         />
 

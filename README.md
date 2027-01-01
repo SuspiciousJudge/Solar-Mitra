@@ -1,6 +1,6 @@
 # ☀️ SolarMitra — *Your Solar Friend*
 
-> **SANKALP by Satin Finserv — The Climate Edition** · Theme: *Sustainable Cities & Rural Energy Transition*
+> Theme: *Sustainable Cities & Rural Energy Transition*
 
 **Tagline:** *Your roof can power your future.*
 
@@ -8,7 +8,7 @@
 
 🌐 **Live deployment:** <https://dk57cxucy0xlq.cloudfront.net/> · 🩺 **API health:** <https://dk57cxucy0xlq.cloudfront.net/api/health>
 
-SolarMitra helps households find out whether rooftop solar makes sense for them, understand the subsidies they may get, compare paying upfront with a Satin Finserv green loan, and book a verified installer — in one mobile-first, multilingual flow. Operators (lender, field agents, finance desk) get a dashboard that traces every file and every rupee from the first solar audit to the subsidy credited to the household.
+SolarMitra helps households find out whether rooftop solar makes sense for them, understand the subsidies they may get, compare paying upfront with a green loan, and book a verified installer — in one mobile-first, multilingual flow. Operators (lender, field agents, finance desk) get a dashboard that traces every file and every rupee from the first solar audit to the subsidy credited to the household.
 
 ---
 
