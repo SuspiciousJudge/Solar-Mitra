@@ -96,15 +96,16 @@ interface FieldProps {
   label: string;
   error?: string;
   hint?: string;
+  required?: boolean;
   children: ReactNode;
   className?: string;
 }
 
 /** Label + control + friendly error/hint, wired up with aria-describedby. */
-export function Field({ id, label, error, hint, children, className }: FieldProps) {
+export function Field({ id, label, error, hint, required, children, className }: FieldProps) {
   return (
     <div className={className}>
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id}>{label}{required && <span className="ml-0.5 text-red-500" aria-hidden="true">*</span>}</Label>
       {children}
       {error ? (
         <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm font-medium text-red-600">

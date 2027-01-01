@@ -45,18 +45,26 @@ export function extractBillFields(rawText: string): BillExtraction {
 
   let monthlyUnits: number | undefined;
   for (const line of lines) {
-    if (!/(units?\s*(consumed|used)|energy\s*consumed|consumption|kwh)/i.test(line)) continue;
-    monthlyUnits = numberAfterLabel(line, /(?:units?\s*(?:consumed|used)?|energy\s*consumed|consumption|kwh)\s*(?:in\s*units)?\s*[:#=\-]?\s*/i);
+    if (!/(units?\s*(consumed|used)|energy\s*(consumed|charges)|consumption|kwh|total\s*units)/i.test(line)) continue;
+    monthlyUnits = numberAfterLabel(line, /(?:units?\s*(?:consumed|used)?|energy\s*(?:consumed|charges)|consumption|kwh|total\s*units?)\s*(?:in\s*units)?\s*[:#=\-]?\s*/i);
     if (monthlyUnits !== undefined && monthlyUnits > 0 && monthlyUnits <= 20000) break;
     monthlyUnits = undefined;
+  }
+  if (monthlyUnits === undefined) {
+    const fallback = rawText.match(/(\d{2,5})\s*(?:kwh|units)/i);
+    if (fallback) { const v = Number(fallback[1]); if (v > 0 && v <= 20000) monthlyUnits = v; }
   }
 
   let monthlyBill: number | undefined;
   for (const line of lines) {
-    if (!/(amount\s*(?:due|payable)|net\s*payable|current\s*bill|bill\s*amount|total\s*due)/i.test(line)) continue;
-    monthlyBill = numberAfterLabel(line, /(?:amount\s*(?:due|payable)|net\s*payable|current\s*bill|bill\s*amount|total\s*due)\s*[:#=\-]?\s*/i);
+    if (!/(amount\s*(?:due|payable)|net\s*(?:payable|amount)|current\s*(?:bill|charges)|bill\s*amount|total\s*(?:due|amount)|grand\s*total)/i.test(line)) continue;
+    monthlyBill = numberAfterLabel(line, /(?:amount\s*(?:due|payable)|net\s*(?:payable|amount)|current\s*(?:bill|charges)|bill\s*amount|total\s*(?:due|amount)|grand\s*total)\s*[:#=\-]?\s*/i);
     if (monthlyBill !== undefined && monthlyBill <= 1_000_000) break;
     monthlyBill = undefined;
+  }
+  if (monthlyBill === undefined) {
+    const fallback = rawText.match(/₹\s*([\d][\d,]*(?:\.\d{1,2})?)/);
+    if (fallback) { const v = Number(fallback[1].replace(/,/g, '')); if (v > 0 && v <= 1_000_000) monthlyBill = v; }
   }
 
   const consumerNumber = labelledValue(lines, /(?:consumer\s*(?:no\.?|number|id)|account\s*(?:no\.?|number)|service\s*(?:no\.?|number))\s*[:#=\-]?\s*/i)?.match(/[A-Z0-9][A-Z0-9\-/]{3,}/i)?.[0];

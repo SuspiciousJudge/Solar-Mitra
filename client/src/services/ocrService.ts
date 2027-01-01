@@ -52,8 +52,13 @@ export async function scanBill(
     const confidence = result.data.confidence / 100;
     onProgress?.(90);
 
-    const unitsMatch = text.match(/(\d{3,5})\s*(?:kWh|units)/i);
-    const billMatch = text.match(/(?:total|amount|payable)[^\d]*₹?\s*(\d{1,6})/i);
+    const unitsMatch =
+      text.match(/(?:units?\s*(?:consumed|used)|energy\s*(?:consumed|charges)|consumption|total\s*units?)[^\d]*?(\d{2,5})\s*(?:kwh|units?)?/i) ??
+      text.match(/(\d{3,5})\s*(?:kWh|units)/i) ??
+      text.match(/(?:kwh|units?)\s*[:\-]?\s*(\d{2,5})/i);
+    const billMatch =
+      text.match(/(?:total|amount\s*(?:due|payable)|net\s*(?:payable|amount)|current\s*(?:bill|charges)|bill\s*amount|grand\s*total)[^\d]*?₹?\s*(\d[\d,]*(?:\.\d{1,2})?)/i) ??
+      text.match(/₹\s*(\d[\d,]*(?:\.\d{1,2})?)/i);
 
     const upperText = text.toUpperCase();
     let discom: string | undefined;
@@ -69,8 +74,8 @@ export async function scanBill(
     onProgress?.(100);
 
     return {
-      monthlyUnits: unitsMatch ? parseInt(unitsMatch[1], 10) : undefined,
-      monthlyBill: billMatch ? parseInt(billMatch[1], 10) : undefined,
+      monthlyUnits: unitsMatch ? parseInt(unitsMatch[1].replace(/,/g, ''), 10) : undefined,
+      monthlyBill: billMatch ? parseInt(billMatch[1].replace(/,/g, ''), 10) : undefined,
       state,
       discom,
       confidence,
