@@ -38,7 +38,7 @@ export function createApp() {
           'frame-ancestors': ["'self'"],
           'img-src': ["'self'", 'data:', 'blob:'],
           'object-src': ["'none'"],
-          'script-src': ["'self'", "'wasm-unsafe-eval'", 'blob:'],
+          'script-src': ["'self'", "'wasm-unsafe-eval'", 'blob:', 'https://cdn.jsdelivr.net'],
           'script-src-attr': ["'none'"],
           'style-src': ["'self'", "'unsafe-inline'"],
           'worker-src': ["'self'", 'blob:'],
